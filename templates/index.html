@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mini Tour Trip One Day จังหวัดกำแพงเพชร พร้อมแผนที่และเส้นทาง Google Maps">
+    <title>Mini Tour Trip One Day — Kamphaeng Phet</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ink: #1c1b19;
+            --paper: #f4f0e8;
+            --paper-light: #fbfaf6;
+            --accent: #c75b39;
+            --muted: #73706a;
+            --line: rgba(28, 27, 25, 0.18);
+            --serif: "Playfair Display", Georgia, serif;
+            --sans: "IBM Plex Sans Thai", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top right, rgba(199, 91, 57, 0.08), transparent 28rem),
+                var(--paper);
+            font-family: var(--sans);
+            line-height: 1.75;
+        }
+
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        .page-shell {
+            width: min(1280px, calc(100% - 36px));
+            margin: 0 auto;
+        }
+
+        .masthead {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+            padding: 22px 0 18px;
+            border-bottom: 1px solid var(--ink);
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .masthead__edition { text-align: left; }
+        .masthead__brand {
+            font-family: var(--serif);
+            font-size: clamp(18px, 2vw, 25px);
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-align: center;
+        }
+        .masthead__date { text-align: right; }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+            min-height: 650px;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .hero__content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 82px 7vw 82px 0;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 42px;
+            height: 2px;
+            background: currentColor;
+        }
+
+        h1 {
+            max-width: 850px;
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(58px, 8.2vw, 124px);
+            line-height: 0.86;
+            letter-spacing: -0.055em;
+        }
+
+        h1 em {
+            display: block;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .hero__intro {
+            max-width: 680px;
+            margin: 35px 0 28px;
+            padding-left: 25px;
+            border-left: 3px solid var(--accent);
+            color: #4f4c47;
+            font-size: clamp(16px, 1.6vw, 20px);
+        }
+
+        .hero__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 22px;
+            border: 1px solid var(--ink);
+            background: var(--ink);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: transform .2s ease, background .2s ease, color .2s ease;
+        }
+
+        .button:hover { transform: translateY(-2px); }
+        .button--outline { background: transparent; color: var(--ink); }
+        .button--outline:hover { background: var(--ink); color: white; }
+        .button--accent { border-color: var(--accent); background: var(--accent); }
+
+        .hero__cover {
+            position: relative;
+            min-height: 620px;
+            overflow: hidden;
+            background: #c9c2b5;
+        }
+
+        .hero__cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(.75) contrast(1.05);
+        }
+
+        .hero__cover::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 45%, rgba(20, 18, 16, .78));
+        }
+
+        .cover-caption {
+            position: absolute;
+            z-index: 1;
+            right: 28px;
+            bottom: 28px;
+            left: 28px;
+            color: white;
+        }
+
+        .cover-caption span {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 11px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .cover-caption strong {
+            font-family: var(--serif);
+            font-size: clamp(25px, 3vw, 42px);
+            line-height: 1.05;
+        }
+
+        .route-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .stat {
+            padding: 28px;
+            border-right: 1px solid var(--line);
+        }
+        .stat:last-child { border-right: 0; }
+        .stat__value {
+            display: block;
+            margin-bottom: 4px;
+            font-family: var(--serif);
+            font-size: 35px;
+            line-height: 1;
+        }
+        .stat__label {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            display: grid;
+            grid-template-columns: 130px 1fr auto;
+            align-items: end;
+            gap: 25px;
+            padding: 92px 0 32px;
+            border-bottom: 1px solid var(--ink);
+        }
+
+        .section-heading__number {
+            color: var(--accent);
+            font-family: var(--serif);
+            font-size: 70px;
+            line-height: .8;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(42px, 5vw, 70px);
+            line-height: .95;
+        }
+
+        .section-heading p {
+            max-width: 330px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .story-list { border-bottom: 1px solid var(--ink); }
+
+        .story {
+            display: grid;
+            grid-template-columns: 90px minmax(280px, .9fr) minmax(0, 1.1fr);
+            gap: 34px;
+            padding: 48px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .story:last-child { border-bottom: 0; }
+
+        .story__index {
+            color: var(--accent);
+            font-family: var(--serif);
+            font-size: 58px;
+            line-height: 1;
+        }
+
+        .story__image {
+            position: relative;
+            min-height: 320px;
+            overflow: hidden;
+            background: #d8d2c6;
+        }
+
+        .story__image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+        .story:hover .story__image img { transform: scale(1.035); }
+
+        .story__tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 7px 10px;
+            background: var(--paper-light);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .story__content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-right: 3vw;
+        }
+
+        .story__kicker {
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .story h3 {
+            margin: 0 0 18px;
+            font-family: var(--serif);
+            font-size: clamp(31px, 3.6vw, 52px);
+            line-height: 1.05;
+        }
+
+        .story__description {
+            max-width: 680px;
+            margin: 0 0 22px;
+            color: #55514b;
+            font-size: 16px;
+        }
+
+        .story__meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            margin-bottom: 24px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+
+        .story__actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .source-link {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-underline-offset: 4px;
+        }
+
+        .source-link:hover { color: var(--accent); }
+
+        .map-section { padding: 92px 0 40px; }
+        .map-header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        .map-header h2 {
+            margin: 0;
+            font-family: var(--serif);
+            font-size: clamp(42px, 5vw, 72px);
+            line-height: .95;
+        }
+        .map-header p {
+            max-width: 510px;
+            margin: 12px 0 0;
+            color: var(--muted);
+        }
+
+        .map-frame {
+            padding: 14px;
+            border: 1px solid var(--ink);
+            background: var(--paper-light);
+            box-shadow: 14px 14px 0 rgba(28, 27, 25, .09);
+        }
+
+        .folium-map { min-height: 560px; }
+        .folium-map > div,
+        .folium-map iframe { width: 100% !important; }
+
+        .map-note {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 20px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 35px 0 55px;
+            border-top: 1px solid var(--ink);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero__content { padding: 70px 0 55px; }
+            .hero__cover { min-height: 470px; }
+            .route-stats { grid-template-columns: repeat(2, 1fr); }
+            .stat:nth-child(2) { border-right: 0; }
+            .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+            .section-heading { grid-template-columns: 80px 1fr; }
+            .section-heading p { grid-column: 2; text-align: left; }
+            .story { grid-template-columns: 55px 1fr; }
+            .story__image, .story__content { grid-column: 2; }
+            .story__content { padding-right: 0; }
+            .story__image { min-height: 420px; }
+            .map-header { align-items: flex-start; flex-direction: column; }
+        }
+
+        @media (max-width: 620px) {
+            .page-shell { width: min(100% - 24px, 1280px); }
+            .masthead { grid-template-columns: 1fr auto; }
+            .masthead__date { display: none; }
+            h1 { font-size: clamp(50px, 18vw, 78px); }
+            .hero__cover { min-height: 390px; }
+            .route-stats { grid-template-columns: 1fr 1fr; }
+            .stat { padding: 20px 14px; }
+            .section-heading { grid-template-columns: 1fr; padding-top: 70px; }
+            .section-heading__number { font-size: 46px; }
+            .section-heading p { grid-column: auto; }
+            .story { grid-template-columns: 1fr; gap: 20px; padding: 38px 0; }
+            .story__index, .story__image, .story__content { grid-column: 1; }
+            .story__index { font-size: 42px; }
+            .story__image { min-height: 300px; }
+            .button { width: 100%; }
+            .map-section { padding-top: 70px; }
+            .map-frame { padding: 7px; box-shadow: 7px 7px 0 rgba(28, 27, 25, .09); }
+            .map-note, footer { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="masthead">
+            <div class="masthead__edition">Travel Journal · Vol. 01</div>
+            <div class="masthead__brand">KAMPHAENG PHET EDITION</div>
+            <div class="masthead__date">One Day · Five Stops</div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero__content">
+                    <div class="eyebrow">Curated City Route</div>
+                    <h1>Mini Tour <em>One Day</em></h1>
+                    <p class="hero__intro">
+                        สำรวจเส้นทางขนาดกะทัดรัดในจังหวัดกำแพงเพชร ผ่าน 5 จุดหมายที่ผสมผสาน
+                        การศึกษา วัฒนธรรม วิถีชุมชน ไลฟ์สไตล์ และแลนด์มาร์กของเมืองไว้ในวันเดียว
+                    </p>
+                    <div class="hero__actions">
+                        <a class="button button--accent" href="{{ route_url }}" target="_blank" rel="noopener noreferrer">
+                            Explore Route <span aria-hidden="true">↗</span>
+                        </a>
+                        <a class="button button--outline" href="#route-map">View Map</a>
+                    </div>
+                </div>
+
+                <div class="hero__cover">
+                    <img src="{{ places[0].image_url }}" alt="บรรยากาศการเดินทางในจังหวัดกำแพงเพชร">
+                    <div class="cover-caption">
+                        <span>Featured Route</span>
+                        <strong>From campus life<br>to the city’s northern edge.</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="route-stats" aria-label="ข้อมูลสรุปเส้นทาง">
+                <div class="stat"><span class="stat__value">05</span><span class="stat__label">Destinations</span></div>
+                <div class="stat"><span class="stat__value">01</span><span class="stat__label">Day Journey</span></div>
+                <div class="stat"><span class="stat__value">16.4°N</span><span class="stat__label">City Latitude</span></div>
+                <div class="stat"><span class="stat__value">Drive</span><span class="stat__label">Recommended Mode</span></div>
+            </section>
+
+            <section aria-labelledby="destinations-title">
+                <div class="section-heading">
+                    <div class="section-heading__number">01</div>
+                    <h2 id="destinations-title">The Selected Stops</h2>
+                    <p>ลำดับสถานที่ถูกจัดตามเส้นทางตัวอย่าง สามารถเปิดข้อมูลเส้นทางรายจุดผ่าน Google Maps ได้ทันที</p>
+                </div>
+
+                <div class="story-list">
+                    {% for place in places %}
+                    <article class="story">
+                        <div class="story__index">{{ "%02d"|format(place.order) }}</div>
+                        <div class="story__image">
+                            <img src="{{ place.image_url }}" alt="ภาพ {{ place.name }}" loading="lazy">
+                            <div class="story__tag">{{ place.category }}</div>
+                        </div>
+                        <div class="story__content">
+                            <div class="story__kicker">Stop {{ "%02d"|format(place.order) }} · {{ place.short_name }}</div>
+                            <h3>{{ place.name }}</h3>
+                            <p class="story__description">{{ place.description }}</p>
+                            <div class="story__meta">
+                                <span>LAT {{ place.latitude }}</span>
+                                <span>LNG {{ place.longitude }}</span>
+                            </div>
+                            <div class="story__actions">
+                                <a class="button button--outline" href="{{ place.maps_url }}" target="_blank" rel="noopener noreferrer">
+                                    ข้อมูลเส้นทาง <span aria-hidden="true">↗</span>
+                                </a>
+                                <a class="source-link" href="{{ place.image_source_url }}" target="_blank" rel="noopener noreferrer">
+                                    แหล่งภาพ/สถานที่ ↗
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="map-section" id="route-map" aria-labelledby="map-title">
+                <div class="map-header">
+                    <div>
+                        <div class="eyebrow">Interactive Map</div>
+                        <h2 id="map-title">Explore the Route</h2>
+                        <p>แผนที่ Folium แสดง Marker ตามลำดับทั้ง 5 จุด พร้อมเส้นเชื่อมเส้นทางและ Popup รายละเอียดของแต่ละสถานที่</p>
+                    </div>
+                    <a class="button button--accent" href="{{ route_url }}" target="_blank" rel="noopener noreferrer">
+                        Explore Route <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <div class="map-frame">
+                    <div class="folium-map">{{ map_html|safe }}</div>
+                </div>
+                <div class="map-note">
+                    <span>Tip: คลิกหมายเลข Marker เพื่อดูรายละเอียดและเปิดเส้นทางรายสถานที่</span>
+                    <span>Map data © OpenStreetMap contributors</span>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>MINI TOUR TRIP ONE DAY · KAMPHAENG PHET</span>
+            <span>Flask + Folium Editorial Travel Experience</span>
+        </footer>
+    </div>
+</body>
+</html>
