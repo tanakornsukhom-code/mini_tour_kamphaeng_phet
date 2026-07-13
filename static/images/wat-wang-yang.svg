@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a7045"/><stop offset="1" stop-color="#171716"/></linearGradient><pattern id="p" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M0 70L70 0" stroke="#fff" stroke-opacity=".05"/></pattern></defs>
+<rect width="1600" height="1000" fill="url(#g)"/><rect width="1600" height="1000" fill="url(#p)"/>
+<circle cx="1260" cy="220" r="320" fill="#fff" fill-opacity=".05"/><circle cx="1450" cy="850" r="460" fill="#fff" fill-opacity=".04"/>
+<text x="110" y="160" fill="#fff" fill-opacity=".75" font-family="Georgia,serif" font-size="42" letter-spacing="8">STOP 02</text>
+<text x="110" y="530" fill="#fff" font-family="Arial,sans-serif" font-size="72" font-weight="700">วัดวังยาง</text>
+<text x="110" y="620" fill="#fff" fill-opacity=".75" font-family="Georgia,serif" font-size="38" letter-spacing="5">WAT WANG YANG</text>
+<line x1="110" y1="700" x2="560" y2="700" stroke="#fff" stroke-width="4"/>
+<text x="110" y="785" fill="#fff" fill-opacity=".7" font-family="Arial,sans-serif" font-size="28">วางไฟล์ภาพสถานที่จริงทับไฟล์นี้ได้ โดยใช้ชื่อไฟล์เดิม</text>
+</svg>
